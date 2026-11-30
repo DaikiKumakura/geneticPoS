@@ -7,7 +7,15 @@
 | `inst/extdata/measured.tsv.gz` | Flags of pQTL-measured targets that resolve uniquely per gene. |
 | `reproducibility/data/delange_il23r_source.csv` | The extract of one locus from public summary statistics, used in the independent check. Its origin and the matching steps are in the [real-data check](reproducibility/INDEPENDENT_PQTL.md). |
 
-This is a processed snapshot based on the public materials of Karim, Hukku, Ariano and others. The upstream GitHub project states CC BY 4.0. Check the redistribution terms of the individual Zenodo files, and of processed tables that contain third-party upstream data, before publication. GPL-3 applies to the code of this package. [Karim et al.](https://doi.org/10.64898/2026.02.23.26346731) · [Authors' repository](https://github.com/mohdkarim/mrcoloc) · [Zenodo DOI of the authors' data](https://doi.org/10.5281/zenodo.18451758) · [Minikel et al.](https://doi.org/10.1038/s41586-024-07316-0)
+This is a processed snapshot based on the public materials of Karim, Hukku, Ariano and others. GPL-3 applies to the code of this package. The bundled tables in `inst/extdata/` are adapted from materials released under CC BY 4.0 and are redistributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with attribution to the works below. The changes are the selection and aggregation steps in the table above.
+
+| Upstream material | Terms stated by the source (checked 2026-11-30) |
+|---|---|
+| Karim et al., [GitHub repository](https://github.com/mohdkarim/mrcoloc) (supplementary tables, Figure 1a counts) | CC BY 4.0 (repository licence) |
+| Karim et al., [Zenodo record 18451758](https://doi.org/10.5281/zenodo.18451758) | CC BY 4.0 (record licence) |
+| Minikel et al., [genetic_support repository](https://github.com/ericminikel/genetic_support) (target-indication pairs, L2G share, MeSH similarity) | CC BY 4.0. The repository states that Citeline Pharmaprojects permitted the public release of the subset of its data included there |
+
+The bundled tables contain no clinical phase per target-indication pair; `benchmarks.tsv.gz` holds only aggregate counts reported by Karim et al. [Karim et al.](https://doi.org/10.64898/2026.02.23.26346731) · [Authors' repository](https://github.com/mohdkarim/mrcoloc) · [Zenodo DOI of the authors' data](https://doi.org/10.5281/zenodo.18451758) · [Minikel et al.](https://doi.org/10.1038/s41586-024-07316-0)
 
 To regenerate the references, put the two input Parquet files in one folder and run this in an environment with the DuckDB Python package.
 
