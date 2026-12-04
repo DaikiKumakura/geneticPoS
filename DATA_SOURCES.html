@@ -33,7 +33,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Sources and regeneration of the reference data</h1>
-      <small class="dont-index">Source: <a href="https://github.com/DaikiKumakura/geneticPoS/blob/v0.6.0/DATA_SOURCES.md" class="external-link"><code>DATA_SOURCES.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/DaikiKumakura/geneticPoS/blob/main/DATA_SOURCES.md" class="external-link"><code>DATA_SOURCES.md</code></a></small>
     </div>
 
 <div id="sources-and-regeneration-of-the-reference-data" class="section level1">
@@ -58,7 +58,8 @@
 <td>CC BY 4.0 (record licence)</td>
 </tr><tr><td>Minikel et al., <a href="https://github.com/ericminikel/genetic_support" class="external-link">genetic_support repository</a> (target-indication pairs, L2G share, MeSH similarity)</td>
 <td>CC BY 4.0. The repository states that Citeline Pharmaprojects permitted the public release of the subset of its data included there</td>
-</tr></tbody></table><p>The bundled tables contain no clinical phase per target-indication pair; <code>benchmarks.tsv.gz</code> holds only aggregate counts reported by Karim et al. <a href="https://doi.org/10.64898/2026.02.23.26346731" class="external-link">Karim et al.</a> · <a href="https://github.com/mohdkarim/mrcoloc" class="external-link">Authors’ repository</a> · <a href="https://doi.org/10.5281/zenodo.18451758" class="external-link">Zenodo DOI of the authors’ data</a> · <a href="https://doi.org/10.1038/s41586-024-07316-0" class="external-link">Minikel et al.</a></p>
+</tr></tbody></table><p>Row-level provenance of <code>mapping.tsv.gz</code> (checked 2026-12-04 with <code>reproducibility/check_mapping_provenance.py</code>): of 1,106,351 rows, 1,086,627 (98.2%) have the same gene, indication MeSH ID and outcome study ID in Minikel et al. <code>merge2.tsv.gz</code>, with no differing L2G share or MeSH similarity value. The other 19,724 rows all have FinnGen endpoint IDs, which come from the outcomes Karim et al. added; they are not in the Minikel data.</p>
+<p>The bundled tables contain no clinical phase per target-indication pair; <code>benchmarks.tsv.gz</code> holds only aggregate counts reported by Karim et al. <a href="https://doi.org/10.64898/2026.02.23.26346731" class="external-link">Karim et al.</a> · <a href="https://github.com/mohdkarim/mrcoloc" class="external-link">Authors’ repository</a> · <a href="https://doi.org/10.5281/zenodo.18451758" class="external-link">Zenodo DOI of the authors’ data</a> · <a href="https://doi.org/10.1038/s41586-024-07316-0" class="external-link">Minikel et al.</a></p>
 <p>To regenerate the references, put the two input Parquet files in one folder and run this in an environment with the DuckDB Python package.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> reproducibility/build_karim_refs.py PATH_TO_PARQUETS NEW_OUTPUT_DIRECTORY</span></code></pre></div>
 <p>The bundled TSV files and the regenerated output can be compared as expanded tables. To rerun the authors’ upstream analysis, see the authors’ repository. The Zenodo DOI above identifies the authors’ materials. If a new Zenodo DOI is issued for the processed tables of this package, record its version and the file hashes in this document.</p>
