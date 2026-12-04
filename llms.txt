@@ -60,6 +60,10 @@ reference](https://daikikumakura.github.io/geneticPoS/reference/) ·
 [Releases](https://github.com/DaikiKumakura/geneticPoS/releases) ·
 [R-universe](https://daikikumakura.r-universe.dev/geneticPoS)
 
+To see genetic target validity (published ML-GPS and RareGPS scores)
+beside these results, as a separate axis, use
+[geneticValidity](https://github.com/DaikiKumakura/geneticValidity).
+
 ## Overview
 
 `geneticPoS` is for a statistical geneticist who has their own cis-pQTL
