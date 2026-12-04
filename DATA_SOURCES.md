@@ -2,7 +2,7 @@
 
 | File | Content and transformation |
 |----|----|
-| `inst/extdata/benchmarks.tsv.gz` | 116 rows extracted, in `pos_id` order, from the Karim summary Parquet. The candidate reference is the MR + coloc comparison of v2 Figure 1a. |
+| `inst/extdata/benchmarks.tsv.gz` | 132 rows in `pos_id` order: 116 extracted from the Karim summary Parquet, plus the 16 Figure 1a rows of Supplementary Table 4 of [medRxiv v3](https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v3.supplementary-material) (posted 2026-10-20), added by `reproducibility/add_v3_fig1a.py`. The candidate reference is the MR + coloc comparison of v3 Figure 1a by default, or of v2 with `benchmark = "v2"`. The authors’ repository and Zenodo record had not been updated for v3 as of 2026-12-04, so only these 16 rows follow v3. |
 | `inst/extdata/mapping.tsv.gz` | The clinical mapping, aggregated by gene, indication MeSH ID and GWAS ID. The L2G share and the MeSH similarity are each taken as the unique value. |
 | `inst/extdata/measured.tsv.gz` | Flags of pQTL-measured targets that resolve uniquely per gene. |
 | `reproducibility/data/delange_il23r_source.csv` | The extract of one locus from public summary statistics, used in the independent check. Its origin and the matching steps are in the [real-data check](https://daikikumakura.github.io/geneticPoS/reproducibility/INDEPENDENT_PQTL.md). |

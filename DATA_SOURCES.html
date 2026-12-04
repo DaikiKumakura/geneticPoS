@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geneticPoS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,7 +41,7 @@
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>File</th>
 <th>Content and transformation</th>
 </tr></thead><tbody><tr><td><code>inst/extdata/benchmarks.tsv.gz</code></td>
-<td>116 rows extracted, in <code>pos_id</code> order, from the Karim summary Parquet. The candidate reference is the MR + coloc comparison of v2 Figure 1a.</td>
+<td>132 rows in <code>pos_id</code> order: 116 extracted from the Karim summary Parquet, plus the 16 Figure 1a rows of Supplementary Table 4 of <a href="https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v3.supplementary-material" class="external-link">medRxiv v3</a> (posted 2026-10-20), added by <code>reproducibility/add_v3_fig1a.py</code>. The candidate reference is the MR + coloc comparison of v3 Figure 1a by default, or of v2 with <code>benchmark = "v2"</code>. The authors’ repository and Zenodo record had not been updated for v3 as of 2026-12-04, so only these 16 rows follow v3.</td>
 </tr><tr><td><code>inst/extdata/mapping.tsv.gz</code></td>
 <td>The clinical mapping, aggregated by gene, indication MeSH ID and GWAS ID. The L2G share and the MeSH similarity are each taken as the unique value.</td>
 </tr><tr><td><code>inst/extdata/measured.tsv.gz</code></td>

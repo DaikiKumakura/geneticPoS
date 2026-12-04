@@ -38,16 +38,18 @@ res$benchmark[, c("group", "phase1_n", "launched_n", "relative_success", "rs_low
 
 ``` text
   mr_id matched_coloc_id         status       match_basis reference_group historical_launch_rate
-1    M1               K1 thresholds_met exact_identifiers       supported              0.5555556
+1    M1               K1 thresholds_met exact_identifiers       supported              0.5128205
 
        group phase1_n launched_n relative_success rs_lower rs_upper
-1  supported       36         20             5.24     3.88     7.07
-2 comparison     7164        760             5.24     3.88     7.07
+1  supported       39         20         4.835742 3.535472 6.614224
+2 comparison     7176        761         4.835742 3.535472 6.614224
 ```
 
 The candidate meets the criteria, so it is given the launch proportion
-of the support group of Karim v2 Figure 1a (20/36). This proportion is a
+of the support group of Karim v3 Figure 1a (20/39). This proportion is a
 past population outcome, not a probability for the candidate.
+`benchmark = "v2"` applies the uncorrected v2 figures (20/36) and
+reproduces geneticPoS 0.5.0.
 
 ## Documentation
 
@@ -63,7 +65,7 @@ reference](https://daikikumakura.github.io/geneticPoS/reference/) ·
 `geneticPoS` is for a statistical geneticist who has their own cis-pQTL
 MR and colocalization results and wants to know where they stand against
 the benchmark of [Karim et
-al. v2](https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v2.full).
+al. v3](https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v3.full).
 The one function,
 [`karim_pos()`](https://daikikumakura.github.io/geneticPoS/reference/karim_pos.md),
 keeps your rows, matches each MR result to its coloc result, checks the
@@ -93,7 +95,7 @@ references and unmet thresholds stay in `status`.
 |----|----|
 | `candidates` | Per candidate: verdict, MR p-value, H4, reference value and its source, how the reference was matched, missing items |
 | `benchmark` | Denominators, launches and historical launch proportion of the support and comparison groups of Figure 1a |
-| `references` | The 116 rows of the bundled reference, including the other benchmarks |
+| `references` | The 132 rows of the bundled reference, including the other benchmarks |
 | `inputs` | The input before the reference was resolved |
 
 The support group requires MR p ≤ 0.05/47,000,000, H4 ≥ 0.8, L2G share ≥
@@ -111,8 +113,8 @@ Details are in
 - The tests cover row matching, missing values and multiple matches.
 
 - A public data set (IL23R × Crohn’s disease, one pair) reproduces the
-  verdict: the pair meets the support criteria and returns 20/36
-  (55.56%). To run it from a clone of the repository:
+  verdict: the pair meets the support criteria and returns 20/39
+  (51.28%). To run it from a clone of the repository:
 
   ``` sh
   Rscript --vanilla reproducibility/check_delange_pqtl.R
@@ -135,7 +137,7 @@ Cite the archived version: <https://doi.org/10.5281/zenodo.24549534>
 (all versions). The metadata is in
 [`CITATION.cff`](https://daikikumakura.github.io/geneticPoS/CITATION.cff).
 The source of the reference benchmark is [Karim et
-al. v2](https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v2.full).
+al. v3](https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v3.full).
 
 ## License
 

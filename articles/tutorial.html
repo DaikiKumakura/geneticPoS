@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geneticPoS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -122,7 +122,7 @@ the historical launch proportion of their support group.</p>
 <span><span class="va">res</span><span class="op">$</span><span class="va">candidates</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mr_id"</span>, <span class="st">"mr_p"</span>, <span class="st">"l2g_share"</span>, <span class="st">"h4"</span>, <span class="st">"status"</span>, <span class="st">"missing_fields"</span>,</span>
 <span>                   <span class="st">"match_basis"</span>, <span class="st">"reference_group"</span>, <span class="st">"historical_launch_rate"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre class="text"><code>  mr_id  mr_p l2g_share   h4             status missing_fields       match_basis reference_group historical_launch_rate
-1    M1 4e-10      0.67 0.93     thresholds_met                exact_identifiers       supported              0.5555556
+1    M1 4e-10      0.67 0.93     thresholds_met                exact_identifiers       supported              0.5128205
 2    M2 1e-05      0.80 0.95 thresholds_not_met                exact_identifiers            &lt;NA&gt;                     NA
 3    M3 2e-11        NA 0.90     missing_inputs      l2g_share exact_identifiers            &lt;NA&gt;                     NA
 4    M4 3e-12      0.60   NA    coloc_ambiguous                             &lt;NA&gt;            &lt;NA&gt;                     NA</code></pre>
@@ -260,7 +260,7 @@ group:</p>
 <code class="sourceCode R"><span><span class="va">r2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/karim_pos.html">karim_pos</a></span><span class="op">(</span><span class="va">mr</span>, <span class="va">coloc</span>, metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>mr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>l2g_share <span class="op">=</span> <span class="fl">0.55</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">r2</span><span class="op">$</span><span class="va">candidates</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"l2g_share"</span>, <span class="st">"l2g_share_source"</span>, <span class="st">"status"</span>, <span class="st">"reference_group"</span>, <span class="st">"historical_launch_rate"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre class="text"><code>  l2g_share l2g_share_source         status reference_group historical_launch_rate
-1      0.55             user thresholds_met       supported              0.5555556</code></pre>
+1      0.55             user thresholds_met       supported              0.5128205</code></pre>
 <p><a href="https://github.com/DaikiKumakura/geneticPoS/blob/main/reproducibility/INDEPENDENT_PQTL.md" class="external-link">The
 independent check</a> extracts the coefficients for this pair from
 public data and explains where 0.55 comes from.</p>
@@ -271,15 +271,17 @@ public data and explains where 0.55 comes from.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res3</span><span class="op">$</span><span class="va">benchmark</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"group"</span>, <span class="st">"phase1_n"</span>, <span class="st">"launched_n"</span>, <span class="st">"relative_success"</span>, <span class="st">"rs_lower"</span>, <span class="st">"rs_upper"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre class="text"><code>       group phase1_n launched_n relative_success rs_lower rs_upper
-1  supported       36         20             5.24     3.88     7.07
-2 comparison     7164        760             5.24     3.88     7.07</code></pre>
-<p>Of 36 gene–indication pairs in the support group of Karim v2 Figure
-1a, 20 went from phase 1 to launch (55.56%); of 7,164 pairs in the
-comparison group, 760 did (10.6%). The relative success is 5.24 (3.88 to
-7.07). These are past group outcomes. <code>thresholds_met</code> puts a
-candidate in the group that the numbers describe; it does not make
-55.56% the probability that this candidate launches, and the package
-does not evaluate how well it predicts a single candidate.</p>
+1  supported       39         20         4.835742 3.535472 6.614224
+2 comparison     7176        761         4.835742 3.535472 6.614224</code></pre>
+<p>Of 39 gene–indication pairs in the support group of Karim v3 Figure
+1a, 20 went from phase 1 to launch (51.28%); of 7,176 pairs in the
+comparison group, 761 did (10.6%). The relative success is 4.84 (3.54 to
+6.61). v3 corrects v2 (20/36, relative success 5.24);
+<code>benchmark = "v2"</code> applies the v2 figures. These are past
+group outcomes. <code>thresholds_met</code> puts a candidate in the
+group that the numbers describe; it does not make 51.28% the probability
+that this candidate launches, and the package does not evaluate how well
+it predicts a single candidate.</p>
 </div>
 <div class="section level2">
 <h2 id="next">7. Next<a class="anchor" aria-label="anchor" href="#next"></a>
@@ -289,7 +291,7 @@ does not evaluate how well it predicts a single candidate.</p>
 <code><a href="../reference/karim_pos.html">?karim_pos</a></code> lists every argument, including
 <code>mapping</code> for your own column names.</li>
 <li>
-<code>references</code> in the result is the full bundled table (116
+<code>references</code> in the result is the full bundled table (132
 rows), including the other benchmarks.</li>
 <li>
 <a href="https://github.com/DaikiKumakura/geneticPoS/blob/main/DATA_SOURCES.md" class="external-link">Sources

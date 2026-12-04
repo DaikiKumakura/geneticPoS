@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geneticPoS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,13 +37,20 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.6.0" id="geneticpos-060">geneticPoS 0.6.0<a class="anchor" aria-label="anchor" href="#geneticpos-060"></a></h2>
+<ul><li>Karim et al. posted a corrected version (medRxiv v3, 2026-10-20) of the preprint that <code><a href="../reference/karim_pos.html">karim_pos()</a></code> benchmarks against. The MR+coloc support group of Figure 1a changed from 20/36 (55.56%) to 20/39 (51.28%) launched, and the comparison group from 760/7,164 to 761/7,176. <code><a href="../reference/karim_pos.html">karim_pos()</a></code> now uses the v3 figures by default.</li>
+<li>New argument <code>benchmark = c("v3", "v2")</code>. Use <code>benchmark = "v2"</code> to reproduce results from geneticPoS 0.5.0. Candidate classification is unchanged; only the attached historical proportions differ.</li>
+<li>The bundled reference gains the 16 Figure 1a rows of v3 Supplementary Table 4 (132 rows in total). <code>reproducibility/add_v3_fig1a.py</code> records how they were added.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="geneticpos-050">geneticPoS 0.5.0<a class="anchor" aria-label="anchor" href="#geneticpos-050"></a></h2>
 <ul><li>
 <code><a href="../reference/karim_pos.html">karim_pos()</a></code> accepts, through <code>links</code>, the MR-to-coloc row correspondences that you have confirmed from papers or analysis records, together with their evidence.</li>
 <li>Known MR and coloc column names and supplementary metadata are used to retrieve the matching Karim benchmark from the bundled reference.</li>
 <li>The package ships the steps of an independent check on real pQTL data and a script that reruns its application to the support group.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

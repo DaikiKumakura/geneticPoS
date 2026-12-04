@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geneticPoS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,12 +82,12 @@
 <span><span class="va">res</span><span class="op">$</span><span class="va">candidates</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mr_id"</span>, <span class="st">"matched_coloc_id"</span>, <span class="st">"status"</span>, <span class="st">"match_basis"</span>, <span class="st">"reference_group"</span>, <span class="st">"historical_launch_rate"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">benchmark</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"group"</span>, <span class="st">"phase1_n"</span>, <span class="st">"launched_n"</span>, <span class="st">"relative_success"</span>, <span class="st">"rs_lower"</span>, <span class="st">"rs_upper"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre class="text"><code>  mr_id matched_coloc_id         status       match_basis reference_group historical_launch_rate
-1    M1               K1 thresholds_met exact_identifiers       supported              0.5555556
+1    M1               K1 thresholds_met exact_identifiers       supported              0.5128205
 
        group phase1_n launched_n relative_success rs_lower rs_upper
-1  supported       36         20             5.24     3.88     7.07
-2 comparison     7164        760             5.24     3.88     7.07</code></pre>
-<p>The candidate meets the criteria, so it is given the launch proportion of the support group of Karim v2 Figure 1a (20/36). This proportion is a past population outcome, not a probability for the candidate.</p>
+1  supported       39         20         4.835742 3.535472 6.614224
+2 comparison     7176        761         4.835742 3.535472 6.614224</code></pre>
+<p>The candidate meets the criteria, so it is given the launch proportion of the support group of Karim v3 Figure 1a (20/39). This proportion is a past population outcome, not a probability for the candidate. <code>benchmark = "v2"</code> applies the uncorrected v2 figures (20/36) and reproduces geneticPoS 0.5.0.</p>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
@@ -97,7 +97,7 @@
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p><code>geneticPoS</code> is for a statistical geneticist who has their own cis-pQTL MR and colocalization results and wants to know where they stand against the benchmark of <a href="https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v2.full" class="external-link">Karim et al. v2</a>. The one function, <code><a href="reference/karim_pos.html">karim_pos()</a></code>, keeps your rows, matches each MR result to its coloc result, checks the support criteria, and looks up the benchmark. It does not fill in a missing value by guessing: unmatched rows, multiple matches, missing references and unmet thresholds stay in <code>status</code>.</p>
+<p><code>geneticPoS</code> is for a statistical geneticist who has their own cis-pQTL MR and colocalization results and wants to know where they stand against the benchmark of <a href="https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v3.full" class="external-link">Karim et al. v3</a>. The one function, <code><a href="reference/karim_pos.html">karim_pos()</a></code>, keeps your rows, matches each MR result to its coloc result, checks the support criteria, and looks up the benchmark. It does not fill in a missing value by guessing: unmatched rows, multiple matches, missing references and unmet thresholds stay in <code>status</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="your-results">Your results<a class="anchor" aria-label="anchor" href="#your-results"></a>
@@ -131,7 +131,7 @@
 </tr>
 <tr>
 <td><code>references</code></td>
-<td>The 116 rows of the bundled reference, including the other benchmarks</td>
+<td>The 132 rows of the bundled reference, including the other benchmarks</td>
 </tr>
 <tr>
 <td><code>inputs</code></td>
@@ -148,7 +148,7 @@
 <ul>
 <li><p>The tests cover row matching, missing values and multiple matches.</p></li>
 <li>
-<p>A public data set (IL23R × Crohn’s disease, one pair) reproduces the verdict: the pair meets the support criteria and returns 20/36 (55.56%). To run it from a clone of the repository:</p>
+<p>A public data set (IL23R × Crohn’s disease, one pair) reproduces the verdict: the pair meets the support criteria and returns 20/39 (51.28%). To run it from a clone of the repository:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> reproducibility/check_delange_pqtl.R</span></code></pre></div>
 </li>
 <li><p><strong>Limitations.</strong> The check on real data covers one pair. How well the package predicts the launch of an individual candidate has not been evaluated. The bundled reference is a processed snapshot; its sources and terms are in <a href="DATA_SOURCES.html">DATA_SOURCES.md</a>.</p></li>
@@ -159,7 +159,7 @@
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"geneticPoS"</span><span class="op">)</span></span></code></pre></div>
-<p>Cite the archived version: <a href="https://doi.org/10.5281/zenodo.24549534" class="external-link uri">https://doi.org/10.5281/zenodo.24549534</a> (all versions). The metadata is in <a href="CITATION.cff"><code>CITATION.cff</code></a>. The source of the reference benchmark is <a href="https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v2.full" class="external-link">Karim et al. v2</a>.</p>
+<p>Cite the archived version: <a href="https://doi.org/10.5281/zenodo.24549534" class="external-link uri">https://doi.org/10.5281/zenodo.24549534</a> (all versions). The metadata is in <a href="CITATION.cff"><code>CITATION.cff</code></a>. The source of the reference benchmark is <a href="https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v3.full" class="external-link">Karim et al. v3</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
