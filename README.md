@@ -55,6 +55,8 @@ Figure 1a (20/39). This proportion is a past population outcome, not a probabili
 
 [Package website](https://daikikumakura.github.io/geneticPoS/) · [Function reference](https://daikikumakura.github.io/geneticPoS/reference/) · [Changelog](https://daikikumakura.github.io/geneticPoS/news/) · [Releases](https://github.com/DaikiKumakura/geneticPoS/releases) · [R-universe](https://daikikumakura.r-universe.dev/geneticPoS)
 
+To see genetic target validity (published ML-GPS and RareGPS scores) beside these results, as a separate axis, use [geneticValidity](https://github.com/DaikiKumakura/geneticValidity).
+
 ## Overview
 
 `geneticPoS` is for a statistical geneticist who has their own cis-pQTL MR and colocalization results and wants
