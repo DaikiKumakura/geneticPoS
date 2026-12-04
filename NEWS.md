@@ -1,3 +1,7 @@
+# geneticPoS 0.7.0
+
+- The L2G share threshold of Karim et al. (0.5) was set on Open Targets Genetics v8 (October 2022). Open Targets Genetics has since been merged into the Open Targets Platform, which recomputes L2G every release, so a share from a later release can pass or fail the threshold differently. `karim_pos()` accepts an optional `l2g_version` and returns `l2g_version` and `l2g_caution`. A user-supplied L2G share not recorded as `"v8"` is flagged, with a warning; verdicts are unchanged.
+
 # geneticPoS 0.6.0
 
 - Karim et al. posted a corrected version (medRxiv v3, 2026-10-20) of the preprint that `karim_pos()` benchmarks against. The MR+coloc support group of Figure 1a changed from 20/36 (55.56%) to 20/39 (51.28%) launched, and the comparison group from 760/7,164 to 761/7,176. `karim_pos()` now uses the v3 figures by default.

@@ -6,7 +6,8 @@
 \arguments{
 \item{mr}{Data frame or local CSV/TSV with mr_id, target_id, indication_id,
 exposure_id, outcome_id, build, locus_id and numeric mr_p. Optional columns:
-numeric l2g_share and mesh_similarity, logical measured, and coloc_id.}
+numeric l2g_share and mesh_similarity, logical measured, coloc_id, and
+l2g_version (the Open Targets release the L2G share came from, e.g. "v8").}
 \item{coloc}{Data frame or local CSV/TSV with coloc_id, exposure_id,
 outcome_id, build, locus_id and numeric h4. Supply signal_id in both
 inputs when matching individual signals.}
@@ -28,7 +29,13 @@ verified. The reported rates are historical group proportions.}
 \details{Missing mapping values are looked up in the bundled snapshot by
 exact gene symbol, MeSH indication ID and outcome ID. Measured status uses
 the gene symbol. Conflicting or unrecorded values stay missing. User-supplied
-values take precedence.}
+values take precedence.
+
+The L2G share threshold (0.5) was set on Open Targets Genetics v8 (October
+2022). Later Open Targets Platform releases recompute L2G, so a share from
+another release may pass or fail the threshold differently. A user-supplied
+L2G share not recorded as v8 sets l2g_caution to TRUE and raises a warning;
+the verdict itself is not changed. Values from the bundled snapshot are v8.}
 \value{A list containing candidates (one row per MR result), benchmark
 (the applied contrast), references (the full bundled benchmark table),
 and inputs (source tables).}
@@ -36,7 +43,8 @@ and inputs (source tables).}
 keys <- data.frame(exposure_id = "P1", outcome_id = "D1",
                    build = "GRCh38", locus_id = "L1")
 mr <- cbind(keys, mr_id = "M1", target_id = "G1", indication_id = "UC",
-            mr_p = 4e-10, l2g_share = 0.67, mesh_similarity = 0.91, measured = TRUE)
+            mr_p = 4e-10, l2g_share = 0.67, l2g_version = "v8",
+            mesh_similarity = 0.91, measured = TRUE)
 coloc <- cbind(keys, coloc_id = "K1", h4 = 0.93)
 karim_pos(mr, coloc)
 }

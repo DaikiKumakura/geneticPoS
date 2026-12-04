@@ -36,6 +36,14 @@ resolve_karim <- function(mr) {
     origins$measured[use] <- "karim_measured"
   }
   for (field in fields) mr[[paste0(field, "_source")]] <- origins[[field]]
+  # The L2G share threshold of Karim et al. was set on Open Targets Genetics v8 (Oct 2022).
+  # Later Platform releases recompute L2G, so user values from another release are flagged.
+  version <- if ("l2g_version" %in% names(mr)) as.character(mr$l2g_version) else
+    rep(NA_character_, nrow(mr))
+  version[mr$l2g_share_source == "karim_mapping"] <- "v8"
+  mr$l2g_version <- version
+  mr$l2g_caution <- mr$l2g_share_source == "user" &
+    (is.na(version) | tolower(trimws(version)) != "v8")
   mr
 }
 
@@ -170,6 +178,10 @@ karim_pos <- function(mr, coloc, mapping = list(), metadata = list(), links = NU
                                     reference$reference_id[1L])
   candidates$historical_launch_rate <- reference$historical_launch_rate[
     match(candidates$reference_group, reference$group)]
+  flagged <- candidates$l2g_caution & candidates$status %in% c("thresholds_met", "thresholds_not_met")
+  if (any(flagged))
+    warning(sum(flagged), " candidate(s) use an L2G share not recorded as Open Targets Genetics v8, ",
+            "the release on which the L2G threshold was set. See l2g_caution.", call. = FALSE)
   list(candidates = candidates, benchmark = reference, references = all_references,
        inputs = list(mr = original_mr, coloc = coloc, links = links))
 }

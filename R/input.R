@@ -42,7 +42,7 @@ native_table <- function(x, mapping, metadata, id, aliases, keys, value, label) 
   rows <- seq_len(nrow(x))
   if (!"source_row" %in% names(x)) x$source_row <- rows
   allowed <- c(keys, id, "target_id", "indication_id", "signal_id", "qtl_type",
-               "coloc_id", "l2g_share", "mesh_similarity", "measured")
+               "coloc_id", "l2g_share", "l2g_version", "mesh_similarity", "measured")
   if (!is.null(metadata)) {
     if (!is.list(metadata) || is.null(names(metadata)) || anyDuplicated(names(metadata)))
       stop(label, " metadata requires named fields.")

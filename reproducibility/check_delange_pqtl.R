@@ -17,6 +17,7 @@ stopifnot(without_locus$match_basis == "exact_identifiers",
           without_locus$missing_fields == "l2g_share",
           is.na(without_locus$historical_launch_rate))
 metadata$mr$l2g_share <- x$l2g_share
+metadata$mr$l2g_version <- "v8"  # Minikel et al. used Open Targets Genetics v8
 wrong_locus <- metadata
 wrong_locus$coloc$locus_id <- "rs7528804"
 unmatched <- karim_pos(mr, coloc, metadata = wrong_locus)$candidates

@@ -100,6 +100,9 @@ Details are in [`reproducibility/INDEPENDENT_PQTL.md`](reproducibility/INDEPENDE
   Rscript --vanilla reproducibility/check_delange_pqtl.R
   ```
 
+- **L2G release.** The L2G share threshold was set on Open Targets Genetics v8 (October 2022). The
+  current Open Targets Platform recomputes L2G every release, and its shares differ from v8. Record the
+  release in `l2g_version`; a share not recorded as `"v8"` is flagged in `l2g_caution`, with a warning.
 - **Limitations.** The check on real data covers one pair. How well the package predicts the launch of an
   individual candidate has not been evaluated. The bundled reference is a processed snapshot; its sources and
   terms are in [DATA_SOURCES.md](DATA_SOURCES.md).

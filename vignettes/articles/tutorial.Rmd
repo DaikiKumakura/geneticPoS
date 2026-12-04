@@ -153,6 +153,11 @@ r2$candidates[, c("l2g_share", "l2g_share_source", "status", "reference_group", 
 [The independent check](https://github.com/DaikiKumakura/geneticPoS/blob/main/reproducibility/INDEPENDENT_PQTL.md)
 extracts the coefficients for this pair from public data and explains where 0.55 comes from.
 
+A note on the L2G share: the 0.5 threshold was set on Open Targets Genetics v8 (October 2022). The current
+Open Targets Platform recomputes L2G every release, so its shares differ from v8. The values above carry no
+release, so `karim_pos()` flags them in `l2g_caution` and warns. Pass `l2g_version = "v8"` (as a column or in
+`metadata`) when the share does come from v8, as the 0.55 from Minikel et al. does.
+
 ## 6. What the number means
 
 ```{r}

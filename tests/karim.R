@@ -56,3 +56,18 @@ stopifnot(linked$status == "thresholds_met", linked$match_basis == "user_confirm
 meta$coloc <- list(outcome_id = "other")
 conflict <- karim_pos(minimal_mr, minimal_coloc, metadata = meta, links = links)$candidates
 stopifnot(conflict$status == "link_conflict", is.na(conflict$historical_launch_rate))
+
+# L2G release: the threshold was set on Open Targets Genetics v8.
+mr$coloc_id <- NA_character_
+w <- NULL
+r <- withCallingHandlers(karim_pos(mr, coloc), warning = function(e) {
+  w <<- conditionMessage(e); invokeRestart("muffleWarning")
+})
+stopifnot(grepl("v8", w), identical(r$candidates$l2g_caution, c(TRUE, FALSE, TRUE, TRUE)))
+mr8 <- transform(mr, l2g_version = "v8")
+r8 <- withCallingHandlers(karim_pos(mr8, coloc), warning = function(e) stop("unexpected warning"))
+stopifnot(!any(r8$candidates$l2g_caution), identical(r8$candidates$status, r$candidates$status))
+r25 <- suppressWarnings(karim_pos(transform(mr, l2g_version = "25.12"), coloc))
+stopifnot(r25$candidates$l2g_caution[1], r25$candidates$status[1] == "thresholds_met")
+mk <- suppressWarnings(karim_pos(transform(m, l2g_share = NA_real_), k))$candidates
+stopifnot(mk$l2g_version == "v8", !mk$l2g_caution)
