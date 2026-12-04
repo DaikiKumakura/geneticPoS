@@ -1,3 +1,9 @@
+# geneticPoS 0.6.0
+
+- Karim et al. posted a corrected version (medRxiv v3, 2026-10-20) of the preprint that `karim_pos()` benchmarks against. The MR+coloc support group of Figure 1a changed from 20/36 (55.56%) to 20/39 (51.28%) launched, and the comparison group from 760/7,164 to 761/7,176. `karim_pos()` now uses the v3 figures by default.
+- New argument `benchmark = c("v3", "v2")`. Use `benchmark = "v2"` to reproduce results from geneticPoS 0.5.0. Candidate classification is unchanged; only the attached historical proportions differ.
+- The bundled reference gains the 16 Figure 1a rows of v3 Supplementary Table 4 (132 rows in total). `reproducibility/add_v3_fig1a.py` records how they were added.
+
 # geneticPoS 0.5.0
 
 - `karim_pos()` accepts, through `links`, the MR-to-coloc row correspondences that you have confirmed from papers or analysis records, together with their evidence.

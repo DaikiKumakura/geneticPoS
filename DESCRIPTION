@@ -1,7 +1,7 @@
 Package: geneticPoS
 Type: Package
 Title: Relate Genetic Evidence to a Drug Development Benchmark
-Version: 0.5.0
+Version: 0.6.0
 Authors@R: person("Daiki", "Kumakura", role = c("aut", "cre"),
     email = "55353329+DaikiKumakura@users.noreply.github.com")
 Description: Relate user-supplied Mendelian randomization and colocalization

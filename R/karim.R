@@ -39,7 +39,9 @@ resolve_karim <- function(mr) {
   mr
 }
 
-karim_pos <- function(mr, coloc, mapping = list(), metadata = list(), links = NULL) {
+karim_pos <- function(mr, coloc, mapping = list(), metadata = list(), links = NULL,
+                      benchmark = c("v3", "v2")) {
+  benchmark <- match.arg(benchmark)
   keys <- c("exposure_id", "outcome_id", "build", "locus_id")
   aliases <- list(exposure_id = "id.exposure", outcome_id = "id.outcome")
   mr <- native_table(mr, mapping$mr, metadata$mr, "mr_id",
@@ -69,18 +71,21 @@ karim_pos <- function(mr, coloc, mapping = list(), metadata = list(), links = NU
     keys <- c(keys, "signal_id")
   }
   all_references <- karim_ref("benchmarks")
-  # The candidate rule refers specifically to the published v2 Figure 1a contrast.
-  chosen <- all_references[which(all_references$source_figure == "Figure 1a (published v2)" &
+  # The candidate rule refers to the MR+coloc contrast of the published Figure 1a.
+  # v3 (2026-10-20) corrected v2; v2 is kept to reproduce geneticPoS 0.5.0 results.
+  figure <- paste0("Figure 1a (published ", benchmark, ")")
+  chosen <- all_references[which(all_references$source_figure == figure &
                                   all_references$source_label == "MR+coloc"), ]
   stopifnot(nrow(chosen) == 1L)
   reference <- data.frame(
-    reference_id = "karim2026_v2_fig1a_mr_coloc",
+    reference_id = paste0("karim2026_", benchmark, "_fig1a_mr_coloc"),
     group = c("supported", "comparison"),
     phase1_n = c(chosen$supported_start_n, chosen$unsupported_start_n),
     launched_n = c(chosen$supported_success_n, chosen$unsupported_success_n),
     relative_success = chosen$relative_success, rs_lower = chosen$rs_ci_lower,
     rs_upper = chosen$rs_ci_upper, pos_id = chosen$pos_id,
-    source = "https://www.medrxiv.org/content/10.64898/2026.02.23.26346731v2.full",
+    source = paste0("https://www.medrxiv.org/content/10.64898/2026.02.23.26346731",
+                    benchmark, ".full"),
     stringsAsFactors = FALSE
   )
   reference$historical_launch_rate <- reference$launched_n / reference$phase1_n

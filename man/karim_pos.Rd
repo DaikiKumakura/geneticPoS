@@ -1,7 +1,8 @@
 \name{karim_pos}
 \alias{karim_pos}
 \title{Relate user-supplied MR and colocalization results to the Karim benchmark}
-\usage{karim_pos(mr, coloc, mapping = list(), metadata = list(), links = NULL)}
+\usage{karim_pos(mr, coloc, mapping = list(), metadata = list(), links = NULL,
+          benchmark = c("v3", "v2"))}
 \arguments{
 \item{mr}{Data frame or local CSV/TSV with mr_id, target_id, indication_id,
 exposure_id, outcome_id, build, locus_id and numeric mr_p. Optional columns:
@@ -17,6 +18,9 @@ qtl_type = "eqtl" for known eQTL results to mark them outside the pQTL reference
 \item{links}{Optional data frame or CSV/TSV with mr_id, coloc_id and basis.
 Each link asserts a user-verified correspondence. Conflicting identifiers
 prevent reference assignment. The MR outcome study and indication are still required.}
+\item{benchmark}{Version of the Karim et al. preprint whose Figure 1a MR+coloc
+contrast is applied: "v3" (default; corrected, 20/39 launched in the support
+group) or "v2" (20/36; reproduces geneticPoS 0.5.0).}
 }
 \description{Keep user-selected results and check their correspondence to
 the published Figure 1a MR+coloc thresholds. The input values are user

@@ -55,7 +55,7 @@ res$candidates[, c("mr_id", "mr_p", "l2g_share", "h4", "status", "missing_fields
 
 ```text
   mr_id  mr_p l2g_share   h4             status missing_fields       match_basis reference_group historical_launch_rate
-1    M1 4e-10      0.67 0.93     thresholds_met                exact_identifiers       supported              0.5555556
+1    M1 4e-10      0.67 0.93     thresholds_met                exact_identifiers       supported              0.5128205
 2    M2 1e-05      0.80 0.95 thresholds_not_met                exact_identifiers            <NA>                     NA
 3    M3 2e-11        NA 0.90     missing_inputs      l2g_share exact_identifiers            <NA>                     NA
 4    M4 3e-12      0.60   NA    coloc_ambiguous                             <NA>            <NA>                     NA
@@ -147,7 +147,7 @@ r2$candidates[, c("l2g_share", "l2g_share_source", "status", "reference_group", 
 
 ```text
   l2g_share l2g_share_source         status reference_group historical_launch_rate
-1      0.55             user thresholds_met       supported              0.5555556
+1      0.55             user thresholds_met       supported              0.5128205
 ```
 
 [The independent check](https://github.com/DaikiKumakura/geneticPoS/blob/main/reproducibility/INDEPENDENT_PQTL.md)
@@ -161,18 +161,19 @@ res3$benchmark[, c("group", "phase1_n", "launched_n", "relative_success", "rs_lo
 
 ```text
        group phase1_n launched_n relative_success rs_lower rs_upper
-1  supported       36         20             5.24     3.88     7.07
-2 comparison     7164        760             5.24     3.88     7.07
+1  supported       39         20         4.835742 3.535472 6.614224
+2 comparison     7176        761         4.835742 3.535472 6.614224
 ```
 
-Of 36 gene–indication pairs in the support group of Karim v2 Figure 1a, 20 went from phase 1 to launch
-(55.56%); of 7,164 pairs in the comparison group, 760 did (10.6%). The relative success is 5.24 (3.88 to 7.07).
+Of 39 gene–indication pairs in the support group of Karim v3 Figure 1a, 20 went from phase 1 to launch
+(51.28%); of 7,176 pairs in the comparison group, 761 did (10.6%). The relative success is 4.84 (3.54 to 6.61).
+v3 corrects v2 (20/36, relative success 5.24); `benchmark = "v2"` applies the v2 figures.
 These are past group outcomes. `thresholds_met` puts a candidate in the group that the numbers describe; it does
-not make 55.56% the probability that this candidate launches, and the package does not evaluate how well it
+not make 51.28% the probability that this candidate launches, and the package does not evaluate how well it
 predicts a single candidate.
 
 ## 7. Next
 
 - `?karim_pos` lists every argument, including `mapping` for your own column names.
-- `references` in the result is the full bundled table (116 rows), including the other benchmarks.
+- `references` in the result is the full bundled table (132 rows), including the other benchmarks.
 - [Sources and terms of the reference data](https://github.com/DaikiKumakura/geneticPoS/blob/main/DATA_SOURCES.md).

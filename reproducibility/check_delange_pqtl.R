@@ -25,7 +25,9 @@ result <- karim_pos(mr, coloc, metadata = metadata)
 r <- result$candidates
 stopifnot(r$match_basis == "exact_identifiers", r$status == "thresholds_met",
           r$reference_group == "supported", r$measured, r$mesh_similarity == 1,
-          r$l2g_share == .55, r$historical_launch_rate == 20 / 36)
+          r$l2g_share == .55, r$historical_launch_rate == 20 / 39)
+v2 <- karim_pos(mr, coloc, metadata = metadata, benchmark = "v2")$candidates
+stopifnot(v2$historical_launch_rate == 20 / 36)
 print(r[c("target_id", "indication_id", "outcome_id", "locus_id", "b", "se",
           "mr_p", "h4", "l2g_share", "mesh_similarity", "measured",
           "match_basis", "reference_group", "historical_launch_rate")], row.names = FALSE)

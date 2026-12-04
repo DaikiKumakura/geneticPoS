@@ -10,7 +10,13 @@ r <- karim_pos(mr, coloc)
 stopifnot(identical(r$candidates$status, c("thresholds_met", "missing_inputs",
                                          "thresholds_not_met", "coloc_unmatched")),
           identical(r$candidates$reference_group, c("supported", NA, NA, NA)),
-          identical(r$benchmark$historical_launch_rate, c(20/36, 760/7164)))
+          identical(r$benchmark$historical_launch_rate, c(20/39, 761/7176)),
+          r$benchmark$reference_id[1] == "karim2026_v3_fig1a_mr_coloc")
+v2 <- karim_pos(mr, coloc, benchmark = "v2")
+stopifnot(identical(v2$benchmark$historical_launch_rate, c(20/36, 760/7164)),
+          v2$candidates$historical_launch_rate[1] == 20/36,
+          identical(v2$candidates$status, r$candidates$status))
+stopifnot(inherits(try(karim_pos(mr, coloc, benchmark = "v1"), silent = TRUE), "try-error"))
 extra <- rbind(coloc, transform(coloc[1, ], coloc_id = "K4"))
 stopifnot(karim_pos(mr, extra)$candidates$status[1] == "coloc_ambiguous")
 mr$coloc_id <- c("K4", NA, NA, NA)
@@ -25,7 +31,7 @@ r <- karim_pos(m, k)
 stopifnot(r$candidates$l2g_share == .82, r$candidates$mesh_similarity == 1,
           r$candidates$measured, r$candidates$status == "thresholds_met",
           r$candidates$l2g_share_source == "karim_mapping", is.na(r$inputs$mr$l2g_share),
-          nrow(r$references) == 116L, any(r$references$source_table == "ST11", na.rm = TRUE))
+          nrow(r$references) == 132L, any(r$references$source_table == "ST11", na.rm = TRUE))
 m$l2g_share <- .1
 r <- karim_pos(m, k)
 stopifnot(r$candidates$l2g_share == .1, r$candidates$l2g_share_source == "user",
@@ -46,7 +52,7 @@ links <- data.frame(mr_id = "MR:1", coloc_id = "coloc:1", basis = "Test protocol
 meta <- list(mr = list(indication_id = "D002318", outcome_id = "GCST90038595"))
 linked <- karim_pos(minimal_mr, minimal_coloc, metadata = meta, links = links)$candidates
 stopifnot(linked$status == "thresholds_met", linked$match_basis == "user_confirmed",
-          linked$historical_launch_rate == 20/36)
+          linked$historical_launch_rate == 20/39)
 meta$coloc <- list(outcome_id = "other")
 conflict <- karim_pos(minimal_mr, minimal_coloc, metadata = meta, links = links)$candidates
 stopifnot(conflict$status == "link_conflict", is.na(conflict$historical_launch_rate))
