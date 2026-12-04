@@ -15,6 +15,8 @@ This is a processed snapshot based on the public materials of Karim, Hukku, Aria
 | Karim et al., [Zenodo record 18451758](https://doi.org/10.5281/zenodo.18451758) | CC BY 4.0 (record licence) |
 | Minikel et al., [genetic_support repository](https://github.com/ericminikel/genetic_support) (target-indication pairs, L2G share, MeSH similarity) | CC BY 4.0. The repository states that Citeline Pharmaprojects permitted the public release of the subset of its data included there |
 
+Row-level provenance of `mapping.tsv.gz` (checked 2026-12-04 with `reproducibility/check_mapping_provenance.py`): of 1,106,351 rows, 1,086,627 (98.2%) have the same gene, indication MeSH ID and outcome study ID in Minikel et al. `merge2.tsv.gz`, with no differing L2G share or MeSH similarity value. The other 19,724 rows all have FinnGen endpoint IDs, which come from the outcomes Karim et al. added; they are not in the Minikel data.
+
 The bundled tables contain no clinical phase per target-indication pair; `benchmarks.tsv.gz` holds only aggregate counts reported by Karim et al. [Karim et al.](https://doi.org/10.64898/2026.02.23.26346731) · [Authors' repository](https://github.com/mohdkarim/mrcoloc) · [Zenodo DOI of the authors' data](https://doi.org/10.5281/zenodo.18451758) · [Minikel et al.](https://doi.org/10.1038/s41586-024-07316-0)
 
 To regenerate the references, put the two input Parquet files in one folder and run this in an environment with the DuckDB Python package.
