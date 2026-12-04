@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geneticPoS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,10 @@
       <small>Source: <a href="https://github.com/DaikiKumakura/geneticPoS/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.7.0" id="geneticpos-070">geneticPoS 0.7.0<a class="anchor" aria-label="anchor" href="#geneticpos-070"></a></h2>
+<ul><li>The L2G share threshold of Karim et al. (0.5) was set on Open Targets Genetics v8 (October 2022). Open Targets Genetics has since been merged into the Open Targets Platform, which recomputes L2G every release, so a share from a later release can pass or fail the threshold differently. <code><a href="../reference/karim_pos.html">karim_pos()</a></code> accepts an optional <code>l2g_version</code> and returns <code>l2g_version</code> and <code>l2g_caution</code>. A user-supplied L2G share not recorded as <code>"v8"</code> is flagged, with a warning; verdicts are unchanged.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.0" id="geneticpos-060">geneticPoS 0.6.0<a class="anchor" aria-label="anchor" href="#geneticpos-060"></a></h2>
 <ul><li>Karim et al. posted a corrected version (medRxiv v3, 2026-10-20) of the preprint that <code><a href="../reference/karim_pos.html">karim_pos()</a></code> benchmarks against. The MR+coloc support group of Figure 1a changed from 20/36 (55.56%) to 20/39 (51.28%) launched, and the comparison group from 760/7,164 to 761/7,176. <code><a href="../reference/karim_pos.html">karim_pos()</a></code> now uses the v3 figures by default.</li>

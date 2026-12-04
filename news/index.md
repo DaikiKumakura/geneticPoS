@@ -1,5 +1,17 @@
 # Changelog
 
+## geneticPoS 0.7.0
+
+- The L2G share threshold of Karim et al. (0.5) was set on Open Targets
+  Genetics v8 (October 2022). Open Targets Genetics has since been
+  merged into the Open Targets Platform, which recomputes L2G every
+  release, so a share from a later release can pass or fail the
+  threshold differently.
+  [`karim_pos()`](https://daikikumakura.github.io/geneticPoS/reference/karim_pos.md)
+  accepts an optional `l2g_version` and returns `l2g_version` and
+  `l2g_caution`. A user-supplied L2G share not recorded as `"v8"` is
+  flagged, with a warning; verdicts are unchanged.
+
 ## geneticPoS 0.6.0
 
 - Karim et al. posted a corrected version (medRxiv v3, 2026-10-20) of

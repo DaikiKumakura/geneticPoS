@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geneticPoS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -151,6 +151,7 @@
 <p>A public data set (IL23R × Crohn’s disease, one pair) reproduces the verdict: the pair meets the support criteria and returns 20/39 (51.28%). To run it from a clone of the repository:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> reproducibility/check_delange_pqtl.R</span></code></pre></div>
 </li>
+<li><p><strong>L2G release.</strong> The L2G share threshold was set on Open Targets Genetics v8 (October 2022). The current Open Targets Platform recomputes L2G every release, and its shares differ from v8. Record the release in <code>l2g_version</code>; a share not recorded as <code>"v8"</code> is flagged in <code>l2g_caution</code>, with a warning.</p></li>
 <li><p><strong>Limitations.</strong> The check on real data covers one pair. How well the package predicts the launch of an individual candidate has not been evaluated. The bundled reference is a processed snapshot; its sources and terms are in <a href="DATA_SOURCES.html">DATA_SOURCES.md</a>.</p></li>
 </ul>
 </div>

@@ -17,8 +17,9 @@ karim_pos(mr, coloc, mapping = list(), metadata = list(), links = NULL,
 
   Data frame or local CSV/TSV with mr_id, target_id, indication_id,
   exposure_id, outcome_id, build, locus_id and numeric mr_p. Optional
-  columns: numeric l2g_share and mesh_similarity, logical measured, and
-  coloc_id.
+  columns: numeric l2g_share and mesh_similarity, logical measured,
+  coloc_id, and l2g_version (the Open Targets release the L2G share came
+  from, e.g. "v8").
 
 - coloc:
 
@@ -58,6 +59,13 @@ gene symbol, MeSH indication ID and outcome ID. Measured status uses the
 gene symbol. Conflicting or unrecorded values stay missing.
 User-supplied values take precedence.
 
+The L2G share threshold (0.5) was set on Open Targets Genetics v8
+(October 2022). Later Open Targets Platform releases recompute L2G, so a
+share from another release may pass or fail the threshold differently. A
+user-supplied L2G share not recorded as v8 sets l2g_caution to TRUE and
+raises a warning; the verdict itself is not changed. Values from the
+bundled snapshot are v8.
+
 ## Value
 
 A list containing candidates (one row per MR result), benchmark (the
@@ -70,20 +78,21 @@ inputs (source tables).
 keys <- data.frame(exposure_id = "P1", outcome_id = "D1",
                    build = "GRCh38", locus_id = "L1")
 mr <- cbind(keys, mr_id = "M1", target_id = "G1", indication_id = "UC",
-            mr_p = 4e-10, l2g_share = 0.67, mesh_similarity = 0.91, measured = TRUE)
+            mr_p = 4e-10, l2g_share = 0.67, l2g_version = "v8",
+            mesh_similarity = 0.91, measured = TRUE)
 coloc <- cbind(keys, coloc_id = "K1", h4 = 0.93)
 karim_pos(mr, coloc)
 #> $candidates
 #>   exposure_id outcome_id  build locus_id mr_id target_id indication_id  mr_p
 #> 1          P1         D1 GRCh38       L1    M1        G1            UC 4e-10
-#>   l2g_share mesh_similarity measured source_row coloc_id l2g_share_source
-#> 1      0.67            0.91     TRUE          1     <NA>             user
-#>   mesh_similarity_source measured_source matched_coloc_id   h4         status
-#> 1                   user            user               K1 0.93 thresholds_met
-#>   missing_fields       match_basis reference_group                reference_id
-#> 1                exact_identifiers       supported karim2026_v3_fig1a_mr_coloc
-#>   historical_launch_rate
-#> 1              0.5128205
+#>   l2g_share l2g_version mesh_similarity measured source_row coloc_id
+#> 1      0.67          v8            0.91     TRUE          1     <NA>
+#>   l2g_share_source mesh_similarity_source measured_source l2g_caution
+#> 1             user                   user            user       FALSE
+#>   matched_coloc_id   h4         status missing_fields       match_basis
+#> 1               K1 0.93 thresholds_met                exact_identifiers
+#>   reference_group                reference_id historical_launch_rate
+#> 1       supported karim2026_v3_fig1a_mr_coloc              0.5128205
 #> 
 #> $benchmark
 #>                  reference_id      group phase1_n launched_n relative_success
@@ -2236,8 +2245,8 @@ karim_pos(mr, coloc)
 #> $inputs$mr
 #>   exposure_id outcome_id  build locus_id mr_id target_id indication_id  mr_p
 #> 1          P1         D1 GRCh38       L1    M1        G1            UC 4e-10
-#>   l2g_share mesh_similarity measured source_row coloc_id
-#> 1      0.67            0.91     TRUE          1     <NA>
+#>   l2g_share l2g_version mesh_similarity measured source_row coloc_id
+#> 1      0.67          v8            0.91     TRUE          1     <NA>
 #> 
 #> $inputs$coloc
 #>   exposure_id outcome_id  build locus_id coloc_id   h4 source_row

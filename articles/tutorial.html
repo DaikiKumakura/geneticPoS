@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geneticPoS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -264,6 +264,13 @@ group:</p>
 <p><a href="https://github.com/DaikiKumakura/geneticPoS/blob/main/reproducibility/INDEPENDENT_PQTL.md" class="external-link">The
 independent check</a> extracts the coefficients for this pair from
 public data and explains where 0.55 comes from.</p>
+<p>A note on the L2G share: the 0.5 threshold was set on Open Targets
+Genetics v8 (October 2022). The current Open Targets Platform recomputes
+L2G every release, so its shares differ from v8. The values above carry
+no release, so <code><a href="../reference/karim_pos.html">karim_pos()</a></code> flags them in
+<code>l2g_caution</code> and warns. Pass <code>l2g_version = "v8"</code>
+(as a column or in <code>metadata</code>) when the share does come from
+v8, as the 0.55 from Minikel et al. does.</p>
 </div>
 <div class="section level2">
 <h2 id="what-the-number-means">6. What the number means<a class="anchor" aria-label="anchor" href="#what-the-number-means"></a>
