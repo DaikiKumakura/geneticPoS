@@ -111,6 +111,8 @@ Details are in [`reproducibility/INDEPENDENT_PQTL.md`](reproducibility/INDEPENDE
 
 ## Citation
 
+Kumakura, D. (2026). *geneticPoS* [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24549534](https://doi.org/10.5281/zenodo.24549534)
+
 ```r
 citation("geneticPoS")
 ```
