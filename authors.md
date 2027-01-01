@@ -11,12 +11,12 @@ Source:
 
 Kumakura D (2027). *geneticPoS: Relate Genetic Evidence to a Drug
 Development Benchmark*. R package version 0.7.0,
-<https://github.com/DaikiKumakura/geneticPoS>.
+<https://daikikumakura.github.io/geneticPoS/>.
 
     @Manual{,
       title = {geneticPoS: Relate Genetic Evidence to a Drug Development Benchmark},
       author = {Daiki Kumakura},
       year = {2027},
       note = {R package version 0.7.0},
-      url = {https://github.com/DaikiKumakura/geneticPoS},
+      url = {https://daikikumakura.github.io/geneticPoS/},
     }
