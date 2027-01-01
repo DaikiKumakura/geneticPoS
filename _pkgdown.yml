@@ -8,6 +8,13 @@ template:
     border-color: "#dddddd"
     line-height-base: 1.65
     headings-font-weight: 500
+navbar:
+  structure:
+    left: [intro, reference, articles, tutorials, news, portfolio]
+  components:
+    portfolio:
+      text: Portfolio
+      href: https://daikikumakura.github.io/software/geneticpos.html
 reference:
   - title: Genetic evidence benchmark
     contents: [karim_pos]
